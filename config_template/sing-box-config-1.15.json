@@ -81,10 +81,15 @@
                 "method": "default"
             },
             {
-                "rule_set": "geosite-google@cn",
+                "geosite-google@cn",
+                "query_type": [
+                    "A",
+                    "AAAA"
+                ],
                 "action": "route",
-                "server": "dns_proxy"
-            },
+                "server": "dns_fakeip",
+                "rewrite_ttl": 60
+            }
             {
                 "rule_set": "geosite-geolocation-cn",
                 "action": "route",
