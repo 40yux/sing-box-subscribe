@@ -81,6 +81,11 @@
                 "method": "default"
             },
             {
+                "rule_set": "geosite-google@cn",
+                "action": "route",
+                "server": "dns_proxy"
+            },
+            {
                 "rule_set": "geosite-geolocation-cn",
                 "action": "route",
                 "server": "dns_direct"
@@ -384,6 +389,7 @@
             },
             {
                 "rule_set": [
+                    "geosite-google@cn",
                     "geosite-google",
                     "geosite-youtube"
                 ],
@@ -443,6 +449,7 @@
                     "geosite-category-ads-all",
                     "geosite-geolocation-!cn",
                     "geosite-geolocation-cn",
+                    "geosite-google@cn",
                     "geosite-google",
                     "geosite-youtube",
                     "geosite-telegram",
