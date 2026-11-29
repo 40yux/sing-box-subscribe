@@ -256,8 +256,7 @@
                 "🇺🇸America",
                 "🇯🇵Japan",
                 "🇸🇬Singapore",
-                "🫧Others",
-                "🇨🇳direct"
+                "🫧Others"
             ],
             "default": "🧞‍♂️proxy",
             "interrupt_exist_connections": true
@@ -270,8 +269,7 @@
                 "🇺🇸America",
                 "🇯🇵Japan",
                 "🇸🇬Singapore",
-                "🫧Others",
-                "🇨🇳direct"
+                "🫧Others"
             ],
             "default": "🇸🇬Singapore",
             "interrupt_exist_connections": true
@@ -284,8 +282,7 @@
                 "🇺🇸America",
                 "🇯🇵Japan",
                 "🇸🇬Singapore",
-                "🫧Others",
-                "🇨🇳direct"
+                "🫧Others"
             ],
             "default": "🇺🇸America",
             "interrupt_exist_connections": true
