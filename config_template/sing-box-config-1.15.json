@@ -81,7 +81,7 @@
                 "method": "default"
             },
             {
-                "geosite-google@cn",
+                "rule_set": "geosite-google@cn",
                 "query_type": [
                     "A",
                     "AAAA"
@@ -89,7 +89,7 @@
                 "action": "route",
                 "server": "dns_fakeip",
                 "rewrite_ttl": 60
-            }
+            },
             {
                 "rule_set": "geosite-geolocation-cn",
                 "action": "route",
