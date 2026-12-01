@@ -97,7 +97,7 @@
             },
             {
                 "action": "evaluate",
-                "server": "dns_evaluate"
+                "server": "dns_direct"
             },
             {
                 "type": "logical",
