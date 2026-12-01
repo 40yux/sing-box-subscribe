@@ -38,13 +38,6 @@
                 "detour": "🧞‍♂️proxy"
             },
             {
-                "tag": "dns_evaluate",
-                "type": "https",
-                "server": "cloudflare-dns.com",
-                "domain_resolver": "hosts",
-                "detour": "🧞‍♂️proxy"
-            },
-            {
                 "type": "local",
                 "tag": "local"
             },
