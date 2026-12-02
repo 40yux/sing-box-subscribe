@@ -93,18 +93,8 @@
                 "server": "dns_proxy"
             },
             {
-                "type": "logical",
-                "mode": "and",
-                "rules": [
-                    {
-                        "rule_set": "geosite-geolocation-!cn",
-                        "invert": true
-                    },
-                    {
-                        "rule_set": "geoip-cn",
-                        "match_response": true
-                    }
-                ],
+                "match_response": true,
+                "rule_set": "geoip-cn",
                 "action": "route",
                 "server": "dns_direct"
             },
@@ -124,7 +114,7 @@
             "enabled": true,
             "timeout": "10m"
         },
-        "timeout": "5s",
+        "timeout": "8s",
         "reverse_mapping": true,
         "cache_capacity": 8192
     },
