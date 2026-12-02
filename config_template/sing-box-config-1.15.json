@@ -48,11 +48,7 @@
                 "inet6_range": "fc00::/18"
             }
         ],
-        "rules": [            
-            {
-                "action": "evaluate",
-                "server": "dns_proxy"
-            },
+        "rules": [
             {
                 "preferred_by": "hosts",
                 "action": "route",
@@ -93,6 +89,10 @@
                 "server": "dns_direct"
             },
             {
+                "action": "evaluate",
+                "server": "dns_proxy"
+            },
+            {
                 "type": "logical",
                 "mode": "and",
                 "rules": [
@@ -122,11 +122,11 @@
         "strategy": "prefer_ipv4",
         "optimistic": {
             "enabled": true,
-            "timeout": "30m"
+            "timeout": "10m"
         },
-        "timeout": "10s",
+        "timeout": "5s",
         "reverse_mapping": true,
-        "cache_capacity": 10240
+        "cache_capacity": 8192
     },
     "http_clients": [
         {
