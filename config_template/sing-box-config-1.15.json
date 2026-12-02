@@ -143,6 +143,7 @@
                 "172.18.0.1/30",
                 "fdfe:dcba:9876::1/126"
             ],
+            "dns_mode": "hijack",
             "mtu": 1500,
             "auto_route": true,
             "strict_route": true,
