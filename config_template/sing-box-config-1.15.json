@@ -84,12 +84,12 @@
                 "rewrite_ttl": 60
             },
             {
-                "rule_set": "geosite-geolocation-cn",
-                "action": "route",
-                "server": "dns_direct"
+                "action": "evaluate",
+                "server": "dns_proxy"
             },
             {
-                "action": "evaluate",
+                "rule_set": "geosite-geolocation-cn",
+                "action": "route",
                 "server": "dns_direct"
             },
             {
