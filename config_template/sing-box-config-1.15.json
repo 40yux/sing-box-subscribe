@@ -48,7 +48,11 @@
                 "inet6_range": "fc00::/18"
             }
         ],
-        "rules": [
+        "rules": [            
+            {
+                "action": "evaluate",
+                "server": "dns_proxy"
+            },
             {
                 "preferred_by": "hosts",
                 "action": "route",
@@ -82,10 +86,6 @@
                 "action": "route",
                 "server": "dns_fakeip",
                 "rewrite_ttl": 60
-            },
-            {
-                "action": "evaluate",
-                "server": "dns_proxy"
             },
             {
                 "rule_set": "geosite-geolocation-cn",
