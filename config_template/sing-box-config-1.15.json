@@ -142,8 +142,7 @@
                 "fc00::/7"
             ],
             "exclude_package": [
-                "com.android.captiveportallogin",
-                "com.tdx.AndroidNew"
+                "com.android.captiveportallogin"
             ],
             "platform": {
                 "http_proxy": {
