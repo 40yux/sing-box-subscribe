@@ -172,7 +172,7 @@
                 "🫧Others"
             ],
             "default": "♻️auto",
-            "interrupt_exist_connections": true
+            "interrupt_exist_connections": false
         },
         {
             "tag": "♻️auto",
@@ -200,7 +200,7 @@
             "outbounds": [
                 "{all}"
             ],
-            "interrupt_exist_connections": true,
+            "interrupt_exist_connections": false,
             "filter": [
                 {
                     "action": "exclude",
@@ -217,7 +217,7 @@
             "outbounds": [
                 "{all}"
             ],
-            "interrupt_exist_connections": true,
+            "interrupt_exist_connections": false,
             "filter": [
                 {
                     "action": "include",
@@ -242,7 +242,7 @@
                 "🫧Others"
             ],
             "default": "🧞‍♂️proxy",
-            "interrupt_exist_connections": true
+            "interrupt_exist_connections": false
         },
         {
             "tag": "📧Social​​",
@@ -255,7 +255,7 @@
                 "🫧Others"
             ],
             "default": "🇸🇬Singapore",
-            "interrupt_exist_connections": true
+            "interrupt_exist_connections": false
         },
         {
             "tag": "👽Ai",
@@ -268,7 +268,7 @@
                 "🫧Others"
             ],
             "default": "🇺🇸America",
-            "interrupt_exist_connections": true
+            "interrupt_exist_connections": false
         },
         {
             "tag": "🇺🇸America",
