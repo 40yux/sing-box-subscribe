@@ -1,4 +1,3 @@
-
 {
     "log": {
         "disabled": false,
@@ -35,6 +34,13 @@
                 "tag": "dns_proxy",
                 "type": "https",
                 "server": "dns.google",
+                "domain_resolver": "hosts",
+                "detour": "🧞‍♂️proxy"
+            },
+            {
+                "tag": "dns_final",
+                "type": "https",
+                "server": "cloudflare-dns.com",
                 "domain_resolver": "hosts",
                 "detour": "🧞‍♂️proxy"
             },
@@ -80,31 +86,29 @@
                 "server": "dns_direct"
             },
             {
-        "action": "evaluate",
-        "server": "dns_direct",
-        "tag": "resp_direct"
-    },
-    {
-        "action": "evaluate",
-        "server": "dns_proxy",
-        "tag": "resp_proxy"
-    },
-
- 
-    {
-        "match_response": "resp_direct",
-        "ip_accept_any": true,
-        "race": true,
-        "action": "route",
-        "server": "dns_direct"
-    },
-    {
-        "match_response": "resp_proxy",
-        "ip_accept_any": true,
-        "race": true,
-        "action": "route",
-        "server": "dns_proxy"
-    },
+                "action": "evaluate",
+                "server": "dns_direct",
+                "tag": "resp_direct"
+            },
+            {
+                "action": "evaluate",
+                "server": "dns_proxy",
+                "tag": "resp_proxy"
+            },
+            {
+                "match_response": "resp_direct",
+                "ip_accept_any": true,
+                "race": true,
+                "action": "route",
+                "server": "dns_direct"
+            },
+            {
+                "match_response": "resp_proxy",
+                "ip_accept_any": true,
+                "race": true,
+                "action": "route",
+                "server": "dns_proxy"
+            },
             {
                 "query_type": [
                     "A",
@@ -115,7 +119,7 @@
                 "rewrite_ttl": 60
             }
         ],
-        "final": "dns_proxy",
+        "final": "dns_final",
         "strategy": "prefer_ipv4",
         "optimistic": {
             "enabled": true,
