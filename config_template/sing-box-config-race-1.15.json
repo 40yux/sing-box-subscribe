@@ -1,1 +1,451 @@
 
+{
+    "log": {
+        "disabled": false,
+        "level": "info",
+        "timestamp": true
+    },
+    "dns": {
+        "servers": [
+            {
+                "tag": "hosts",
+                "type": "hosts",
+                "predefined": {
+                    "dns.alidns.com": [
+                        "223.5.5.5",
+                        "223.6.6.6"
+                    ],
+                    "dns.google": [
+                        "8.8.8.8",
+                        "8.8.4.4"
+                    ],
+                    "cloudflare-dns.com": [
+                        "1.1.1.1",
+                        "1.0.0.1"
+                    ]
+                }
+            },
+            {
+                "tag": "dns_direct",
+                "type": "https",
+                "server": "dns.alidns.com",
+                "domain_resolver": "hosts"
+            },
+            {
+                "tag": "dns_proxy",
+                "type": "https",
+                "server": "dns.google",
+                "domain_resolver": "hosts",
+                "detour": "🧞‍♂️proxy"
+            },
+            {
+                "type": "local",
+                "tag": "local"
+            },
+            {
+                "type": "fakeip",
+                "tag": "dns_fakeip",
+                "inet4_range": "198.18.0.0/15",
+                "inet6_range": "fc00::/18"
+            }
+        ],
+        "rules": [
+            {
+                "preferred_by": "hosts",
+                "action": "route",
+                "server": "hosts"
+            },
+            {
+                "query_type": "PTR",
+                "action": "reject"
+            },
+            {
+                "clash_mode": "Direct",
+                "action": "route",
+                "server": "dns_direct"
+            },
+            {
+                "clash_mode": "Global",
+                "action": "route",
+                "server": "dns_proxy"
+            },
+            {
+                "rule_set": "geosite-category-ads-all",
+                "action": "reject",
+                "method": "default"
+            },
+            {
+                "rule_set": "geosite-geolocation-cn",
+                "action": "route",
+                "server": "dns_direct"
+            },
+            {
+        "action": "evaluate",
+        "server": "dns_direct",
+        "tag": "resp_direct"
+    },
+    {
+        "action": "evaluate",
+        "server": "dns_proxy",
+        "tag": "resp_proxy"
+    },
+
+ 
+    {
+        "match_response": "resp_direct",
+        "ip_accept_any": true,
+        "race": true,
+        "action": "route",
+        "server": "dns_direct"
+    },
+    {
+        "match_response": "resp_proxy",
+        "ip_accept_any": true,
+        "race": true,
+        "action": "route",
+        "server": "dns_proxy"
+    },
+            {
+                "query_type": [
+                    "A",
+                    "AAAA"
+                ],
+                "action": "route",
+                "server": "dns_fakeip",
+                "rewrite_ttl": 60
+            }
+        ],
+        "final": "dns_proxy",
+        "strategy": "prefer_ipv4",
+        "optimistic": {
+            "enabled": true,
+            "timeout": "10m"
+        },
+        "timeout": "8s",
+        "reverse_mapping": true,
+        "cache_capacity": 8192
+    },
+    "http_clients": [
+        {
+            "tag": "client_default",
+            "version": 2,
+            "detour": "🧞‍♂️proxy"
+        }
+    ],
+    "inbounds": [
+        {
+            "type": "tun",
+            "tag": "tun-in",
+            "address": [
+                "172.18.0.1/30",
+                "fdfe:dcba:9876::1/126"
+            ],
+            "dns_mode": "hijack",
+            "mtu": 1500,
+            "auto_route": true,
+            "strict_route": true,
+            "route_exclude_address": [
+                "192.168.0.0/16",
+                "fc00::/7"
+            ],
+            "exclude_package": [
+                "com.android.captiveportallogin"
+            ],
+            "platform": {
+                "http_proxy": {
+                    "enabled": true,
+                    "server": "127.0.0.1",
+                    "server_port": 7890
+                }
+            }
+        },
+        {
+            "type": "mixed",
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "listen_port": 7890
+        }
+    ],
+    "outbounds": [
+        {
+            "tag": "🧞‍♂️proxy",
+            "type": "selector",
+            "outbounds": [
+                "♻️auto",
+                "🇺🇸America",
+                "🇯🇵Japan",
+                "🇸🇬Singapore",
+                "🫧Others"
+            ],
+            "default": "♻️auto",
+            "interrupt_exist_connections": false
+        },
+        {
+            "tag": "♻️auto",
+            "type": "urltest",
+            "outbounds": [
+                "{all}"
+            ],
+            "filter": [
+                {
+                    "action": "exclude",
+                    "keywords": [
+                        "网站|地址|剩余|过期|到期|时间|有效|故障|重置|过滤"
+                    ]
+                }
+            ],
+            "url": "http://www.gstatic.com/generate_204",
+            "interval": "3m",
+            "tolerance": 50,
+            "idle_timeout": "30m",
+            "interrupt_exist_connections": true
+        },
+        {
+            "tag": "🫧Others",
+            "type": "selector",
+            "outbounds": [
+                "{all}"
+            ],
+            "interrupt_exist_connections": false,
+            "filter": [
+                {
+                    "action": "exclude",
+                    "keywords": [
+                        "🇸🇬|SG|sg|新加坡|狮城|狮|Singapore|🇯🇵|JP|jp|日本|日|Japan|🇺🇸|US|us|美国|美|United States",
+                        "网站|地址|剩余|过期|到期|时间|有效|故障|重置|过滤"
+                    ]
+                }
+            ]
+        },
+        {
+            "tag": "⏳Subscription",
+            "type": "selector",
+            "outbounds": [
+                "{all}"
+            ],
+            "interrupt_exist_connections": false,
+            "filter": [
+                {
+                    "action": "include",
+                    "keywords": [
+                        "网站|地址|剩余|过期|到期|时间|有效|故障|重置|过滤"
+                    ]
+                }
+            ]
+        },
+        {
+            "tag": "🇨🇳direct",
+            "type": "direct"
+        },
+        {
+            "tag": "👀Google",
+            "type": "selector",
+            "outbounds": [
+                "🧞‍♂️proxy",
+                "🇺🇸America",
+                "🇯🇵Japan",
+                "🇸🇬Singapore",
+                "🫧Others"
+            ],
+            "default": "🧞‍♂️proxy",
+            "interrupt_exist_connections": false
+        },
+        {
+            "tag": "📧Social​​",
+            "type": "selector",
+            "outbounds": [
+                "🧞‍♂️proxy",
+                "🇺🇸America",
+                "🇯🇵Japan",
+                "🇸🇬Singapore",
+                "🫧Others"
+            ],
+            "default": "🇸🇬Singapore",
+            "interrupt_exist_connections": false
+        },
+        {
+            "tag": "👽Ai",
+            "type": "selector",
+            "outbounds": [
+                "🧞‍♂️proxy",
+                "🇺🇸America",
+                "🇯🇵Japan",
+                "🇸🇬Singapore",
+                "🫧Others"
+            ],
+            "default": "🇺🇸America",
+            "interrupt_exist_connections": false
+        },
+        {
+            "tag": "🇺🇸America",
+            "type": "urltest",
+            "outbounds": [
+                "{all}"
+            ],
+            "filter": [
+                {
+                    "action": "include",
+                    "keywords": [
+                        "🇺🇸|US|us|美国|美|United States"
+                    ]
+                }
+            ],
+            "interrupt_exist_connections": true
+        },
+        {
+            "tag": "🇯🇵Japan",
+            "type": "urltest",
+            "outbounds": [
+                "{all}"
+            ],
+            "filter": [
+                {
+                    "action": "include",
+                    "keywords": [
+                        "🇯🇵|JP|jp|日本|日|Japan"
+                    ]
+                }
+            ],
+            "interrupt_exist_connections": true
+        },
+        {
+            "tag": "🇸🇬Singapore",
+            "type": "urltest",
+            "outbounds": [
+                "{all}"
+            ],
+            "filter": [
+                {
+                    "action": "include",
+                    "keywords": [
+                        "🇸🇬|SG|sg|新加坡|狮城|狮|Singapore"
+                    ]
+                }
+            ],
+            "interrupt_exist_connections": true
+        }
+    ],
+    "route": {
+        "rules": [
+            {
+                "action": "sniff"
+            },
+            {
+                "type": "logical",
+                "mode": "or",
+                "rules": [
+                    {
+                        "protocol": "dns"
+                    },
+                    {
+                        "port": 53
+                    }
+                ],
+                "action": "hijack-dns"
+            },
+            {
+                "clash_mode": "Direct",
+                "action": "route",
+                "outbound": "🇨🇳direct"
+            },
+            {
+                "clash_mode": "Global",
+                "action": "route",
+                "outbound": "🧞‍♂️proxy"
+            },
+            {
+                "ip_is_private": true,
+                "action": "route",
+                "outbound": "🇨🇳direct"
+            },
+            {
+                "rule_set": "geosite-category-ads-all",
+                "action": "reject",
+                "method": "default"
+            },
+            {
+                "rule_set": [
+                    "geosite-google@cn",
+                    "geosite-google",
+                    "geosite-youtube"
+                ],
+                "action": "route",
+                "outbound": "👀Google"
+            },
+            {
+                "rule_set": [
+                    "geosite-telegram",
+                    "geosite-twitter",
+                    "geosite-x",
+                    "geosite-github"
+                ],
+                "action": "route",
+                "outbound": "📧Social​​"
+            },
+            {
+                "rule_set": "geosite-category-ai-!cn",
+                "action": "route",
+                "outbound": "👽Ai"
+            },
+            {
+                "rule_set": "geosite-geolocation-cn",
+                "action": "route",
+                "outbound": "🇨🇳direct"
+            },
+            {
+                "type": "logical",
+                "mode": "and",
+                "rules": [
+                    {
+                        "rule_set": "geoip-cn"
+                    },
+                    {
+                        "rule_set": "geosite-geolocation-!cn",
+                        "invert": true
+                    }
+                ],
+                "action": "route",
+                "outbound": "🇨🇳direct"
+            }
+        ],
+        "final": "🧞‍♂️proxy",
+        "auto_detect_interface": true,
+        "default_domain_resolver": "local",
+        "default_http_client": "client_default",
+        "rule_set": [
+            {
+                "tag": "geoip-cn",
+                "type": "remote",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/{tag}.srs",
+                "update_interval": "1d"
+            },
+            {
+                "tag": [
+                    "geosite-category-ads-all",
+                    "geosite-geolocation-!cn",
+                    "geosite-geolocation-cn",
+                    "geosite-google@cn",
+                    "geosite-google",
+                    "geosite-youtube",
+                    "geosite-telegram",
+                    "geosite-twitter",
+                    "geosite-x",
+                    "geosite-github",
+                    "geosite-category-ai-!cn"
+                ],
+                "type": "remote",
+                "format": "binary",
+                "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/{tag}.srs",
+                "update_interval": "1d"
+            }
+        ]
+    },
+    "experimental": {
+        "cache_file": {
+            "enabled": true,
+            "store_fakeip": true,
+            "store_dns": true
+        }
+    }
+}
