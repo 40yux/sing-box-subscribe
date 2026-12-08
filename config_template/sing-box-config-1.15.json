@@ -69,11 +69,6 @@
                 "server": "dns_proxy"
             },
             {
-                "rule_set": "geosite-category-ads-all",
-                "action": "reject",
-                "method": "default"
-            },
-            {
                 "rule_set": "geosite-google@cn",
                 "query_type": [
                     "A",
