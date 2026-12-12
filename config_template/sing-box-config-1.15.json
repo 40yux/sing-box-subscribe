@@ -107,7 +107,7 @@
         },
         "timeout": "8s",
         "reverse_mapping": true,
-        "cache_capacity": 8192
+        "cache_capacity": 10240
     },
     "http_clients": [
         {
@@ -125,7 +125,6 @@
                 "fdfe:dcba:9876::1/126"
             ],
             "dns_mode": "hijack",
-            "mtu": 1500,
             "auto_route": true,
             "strict_route": true,
             "route_exclude_address": [
