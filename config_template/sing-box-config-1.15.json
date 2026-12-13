@@ -149,11 +149,7 @@
             "listen_port": 7890
         }
     ],
-    "outbounds": [
-         {
-            "tag": "🇨🇳direct",
-            "type": "direct"
-        },
+    "outbounds": [       
         {
             "tag": "🧞‍♂️proxy",
             "type": "selector",
@@ -219,6 +215,10 @@
                     ]
                 }
             ]
+        },
+        {
+            "tag": "🇨🇳direct",
+            "type": "direct"
         },
         {
             "tag": "👀Google",
