@@ -150,6 +150,11 @@
         }
     ],
     "outbounds": [
+         {
+            "tag": "🇨🇳direct",
+            "type": "direct",
+             "domain_resolver": "local"
+        },
         {
             "tag": "🧞‍♂️proxy",
             "type": "selector",
@@ -161,7 +166,7 @@
                 "🫧Others"
             ],
             "default": "♻️auto",
-            "interrupt_exist_connections": false
+            "interrupt_exist_connections": true
         },
         {
             "tag": "♻️auto",
@@ -181,7 +186,7 @@
             "interval": "3m",
             "tolerance": 50,
             "idle_timeout": "30m",
-            "interrupt_exist_connections": true
+            "interrupt_exist_connections": false
         },
         {
             "tag": "🫧Others",
@@ -189,7 +194,7 @@
             "outbounds": [
                 "{all}"
             ],
-            "interrupt_exist_connections": false,
+            "interrupt_exist_connections": true,
             "filter": [
                 {
                     "action": "exclude",
@@ -206,7 +211,7 @@
             "outbounds": [
                 "{all}"
             ],
-            "interrupt_exist_connections": false,
+            "interrupt_exist_connections": true,
             "filter": [
                 {
                     "action": "include",
@@ -215,10 +220,6 @@
                     ]
                 }
             ]
-        },
-        {
-            "tag": "🇨🇳direct",
-            "type": "direct"
         },
         {
             "tag": "👀Google",
@@ -231,7 +232,7 @@
                 "🫧Others"
             ],
             "default": "🧞‍♂️proxy",
-            "interrupt_exist_connections": false
+            "interrupt_exist_connections": true
         },
         {
             "tag": "📧Social​​",
@@ -244,7 +245,7 @@
                 "🫧Others"
             ],
             "default": "🇸🇬Singapore",
-            "interrupt_exist_connections": false
+            "interrupt_exist_connections": true
         },
         {
             "tag": "👽Ai",
@@ -257,7 +258,7 @@
                 "🫧Others"
             ],
             "default": "🇺🇸America",
-            "interrupt_exist_connections": false
+            "interrupt_exist_connections": true
         },
         {
             "tag": "🇺🇸America",
@@ -273,7 +274,7 @@
                     ]
                 }
             ],
-            "interrupt_exist_connections": true
+            "interrupt_exist_connections": false
         },
         {
             "tag": "🇯🇵Japan",
@@ -289,7 +290,7 @@
                     ]
                 }
             ],
-            "interrupt_exist_connections": true
+            "interrupt_exist_connections": false
         },
         {
             "tag": "🇸🇬Singapore",
@@ -305,7 +306,7 @@
                     ]
                 }
             ],
-            "interrupt_exist_connections": true
+            "interrupt_exist_connections": false
         }
     ],
     "route": {
@@ -389,11 +390,15 @@
                 ],
                 "action": "route",
                 "outbound": "🇨🇳direct"
+            },
+            {
+                "action": "resolve",
+                "server": "local"
             }
         ],
         "final": "🧞‍♂️proxy",
         "auto_detect_interface": true,
-        "default_domain_resolver": "local",
+        "default_domain_resolver": "dns_proxy",
         "default_http_client": "client_default",
         "rule_set": [
             {
