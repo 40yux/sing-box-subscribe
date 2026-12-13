@@ -153,7 +153,7 @@
          {
             "tag": "🇨🇳direct",
             "type": "direct",
-             "domain_resolver": "local"
+            "domain_resolver": "local"
         },
         {
             "tag": "🧞‍♂️proxy",
@@ -390,10 +390,6 @@
                 ],
                 "action": "route",
                 "outbound": "🇨🇳direct"
-            },
-            {
-                "action": "resolve",
-                "server": "local"
             }
         ],
         "final": "🧞‍♂️proxy",
