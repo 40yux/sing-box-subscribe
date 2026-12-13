@@ -149,7 +149,7 @@
             "listen_port": 7890
         }
     ],
-    "outbounds": [       
+    "outbounds": [
         {
             "tag": "🧞‍♂️proxy",
             "type": "selector",
