@@ -391,10 +391,6 @@
                 "outbound": "👽Ai"
             },
             {
-                "action": "resolve",
-                "server": "local"
-            },
-            {
                 "rule_set": "geosite-geolocation-cn",
                 "action": "route",
                 "outbound": "🇨🇳direct"
