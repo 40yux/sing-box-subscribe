@@ -34,8 +34,9 @@
                 "detour": "🧞‍♂️proxy"
             },
             {
-                "type": "local",
-                "tag": "local"
+                "tag": "ali-udp", 
+                "type": "udp", 
+                "server": "223.5.5.5"
             },
             {
                 "type": "fakeip",
@@ -390,6 +391,9 @@
                 "action": "route",
                 "outbound": "👽Ai"
             },
+            { 
+                "action": "resolve"
+            },
             {
                 "rule_set": "geosite-geolocation-cn",
                 "action": "route",
@@ -413,7 +417,7 @@
         ],
         "final": "🧞‍♂️proxy",
         "auto_detect_interface": true,
-        "default_domain_resolver": "local",
+        "default_domain_resolver": "ali-udp",
         "default_http_client": "client_default",
         "rule_set": [
             {
