@@ -234,6 +234,19 @@
             "interrupt_exist_connections": true
         },
         {
+            "tag": "🎬Video",
+            "type": "selector",
+            "outbounds": [
+                "🧞‍♂️proxy",
+                "🇺🇸America",
+                "🇯🇵Japan",
+                "🇸🇬Singapore",
+                "🫧Others"
+            ],
+            "default": "🧞‍♂️proxy",
+            "interrupt_exist_connections": true
+        },
+        {
             "tag": "📧Social​​",
             "type": "selector",
             "outbounds": [
@@ -354,6 +367,13 @@
                 ],
                 "action": "route",
                 "outbound": "👀Google"
+            },
+            {
+                "rule_set": [
+                    "geosite-youtube"
+                ],
+                "action": "route",
+                "outbound": "🎬Video"
             },
             {
                 "rule_set": [
