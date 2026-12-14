@@ -362,20 +362,19 @@
             },
             {
                 "rule_set": [
-                    "geosite-google@cn",
-                    "geosite-google",
-                    "geosite-youtube"
-                ],
-                "action": "route",
-                "outbound": "👀Google"
-            },
-            {
-                "rule_set": [
                     "geosite-youtube"
                 ],
                 "action": "route",
                 "outbound": "🎬Video"
             },
+            {
+                "rule_set": [
+                    "geosite-google@cn",
+                    "geosite-google"
+                ],
+                "action": "route",
+                "outbound": "👀Google"
+            },            
             {
                 "rule_set": [
                     "geosite-telegram",
